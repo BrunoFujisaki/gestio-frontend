@@ -1,0 +1,10 @@
+node_modules
+dist
+*.local
+*.log
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/sdks
+!.yarn/versions

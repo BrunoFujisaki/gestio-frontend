@@ -1,8 +1,14 @@
 <!--
 Sync Impact Report
-- Version change: 1.0.0 → 1.0.1 (PATCH: clarificação de redação)
-- Modified principles: I. Backend como fonte da verdade (passa a citar o diretório dos
-  contratos `specs/*/contracts/http-api.md` no repositório `gestio-backend`)
+- Version change: 1.0.1 → 2.0.0 (MAJOR: remoção de regras sobre testes)
+- Modified principles:
+  - VII. Código sem comentários, em inglês, texto em pt-BR: removida a exceção dos blocos
+    `// Arrange`, `// Act` e `// Assert` e a menção a testes
+- Modified sections:
+  - Stack e Restrições: lista de scripts não cita mais `lint` e `test`
+  - Workflow e Limites de Autonomia: removido o item "pular ou enfraquecer um teste"
+- Histórico: 1.0.1 passou a citar `specs/*/contracts/http-api.md` do `gestio-backend` no
+  Princípio I
 - Princípios adotados na 1.0.0:
   - I. Backend como fonte da verdade
   - II. Sessão por cookie HttpOnly
@@ -80,9 +86,8 @@ Rationale: o sistema é usado em celular e desktop, com prioridade para o celula
 
 ### VII. Código sem comentários, em inglês, texto em pt-BR
 
-Código MUST NOT conter comentário explicativo. A única exceção são os blocos `// Arrange`,
-`// Act` e `// Assert` nos testes. Código (tipos, funções, arquivos, testes) MUST ser escrito em
-inglês. Todo texto exibido ao usuário MUST estar em português do Brasil e MUST estar
+Código MUST NOT conter comentário explicativo. Código (tipos, funções, arquivos) MUST ser
+escrito em inglês. Todo texto exibido ao usuário MUST estar em português do Brasil e MUST estar
 centralizado em arquivos de mensagens, não espalhado em componentes. TypeScript MUST usar
 `strict` e MUST NOT usar `any` sem justificativa na revisão.
 
@@ -101,7 +106,7 @@ O gerenciador de dependências MUST ser o Yarn:
 - o arquivo `yarn.lock` MUST ser versionado; `package-lock.json` e `pnpm-lock.yaml` MUST NOT
   existir no repositório;
 - a versão do Yarn MUST ser fixada no campo `packageManager` do `package.json`;
-- scripts do projeto (dev, build, lint, test) MUST ser executados via `yarn <script>`.
+- scripts do projeto MUST ser executados via `yarn <script>`.
 
 Trocar, adicionar ou remover dependência ou tecnologia da stack, incluindo o gerenciador de
 dependências, MUST ter confirmação explícita do usuário.
@@ -116,7 +121,6 @@ A IA MUST parar, explicar e deixar a decisão para o time nos seguintes casos:
 - trocar, adicionar ou remover dependência ou tecnologia da stack;
 - exigir mudança de contrato de endpoint, CORS ou autenticação no backend;
 - alterar regra de negócio existente;
-- pular ou enfraquecer um teste;
 - definir estratégia de deploy ou mexer em branch protection e versionamento.
 
 Git: a IA MUST NOT executar `git` ou `gh` por conta própria. Ao terminar uma tarefa, MUST avisar
@@ -135,4 +139,4 @@ versão semântico:
 Todo PR e review MUST verificar conformidade com estes princípios. Violações MUST ser
 justificadas na seção Complexity Tracking do plan.
 
-**Version**: 1.0.1 | **Ratified**: 2026-12-21 | **Last Amended**: 2026-12-21
+**Version**: 2.0.0 | **Ratified**: 2026-12-21 | **Last Amended**: 2026-12-21
