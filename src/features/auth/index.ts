@@ -1,2 +1,2 @@
-export { LogoutButton } from '@/features/auth/components/LogoutButton'
+export { useLogout } from '@/features/auth/hooks/use-logout'
 export { LoginPage } from '@/features/auth/pages/LoginPage'

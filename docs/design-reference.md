@@ -33,3 +33,11 @@ Registre aqui tudo o que deve ser diferente do protótipo, com a data e a tela a
 | 2026-12-22 | Todas | Borda de campo no tema claro `#B3BFD0` (contraste 1,9:1) | `#8794AA` (3,1:1), para atender ao contraste mínimo de 3:1 |
 | 2026-12-22 | Login | Duas colunas em tela larga: painel azul com nome, texto de apresentação e gráfico, e formulário ao lado | Só o formulário, centralizado, sobre o fundo do tema (branco no claro, azul-escuro no escuro) |
 | 2026-12-22 | Login | Link "Esqueci a senha" e fluxo de recuperação por e-mail | Não exibe: o backend não tem recuperação de senha |
+| 2026-12-22 | Navegação | Troca de forma em 760 px e 1080 px | Troca em 768 px (Tab Bar → barra recolhida) e 1024 px (recolhida → cheia) |
+| 2026-12-22 | Barra lateral | Bloco do usuário com nome da empresa e nome da pessoa | Nome e e-mail do usuário; o backend não informa empresa |
+| 2026-12-22 | Barra lateral | Selo com a quantidade de atrasos em "A receber" | Não exibe; fica para a feature de A receber |
+| 2026-12-22 | Barra lateral recolhida | Símbolo do logotipo | Letra "G" em um quadrado da cor primária |
+| 2026-12-22 | Barra lateral | Hover sutil, diferente do fundo do item ativo | Hover e item ativo com o mesmo fundo; o ativo se distingue pelo negrito |
+| 2026-12-22 | Registrar (celular) | Entrada, Saída, Receber e Cliente abrem janelas sobre a tela | Abrem telas próprias, provisórias até a feature de cada ação |
+| 2026-12-22 | Nova venda (celular) | Ocupa a tela inteira, sem Tab Bar | Tela provisória com a Tab Bar; a feature de vendas decide |
+| 2026-12-22 | Área interna | Conteúdo com largura máxima de 1320 px, centralizado | Conteúdo ocupa toda a largura ao lado da barra lateral, só com o espaçamento interno |

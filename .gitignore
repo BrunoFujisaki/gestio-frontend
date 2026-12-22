@@ -8,3 +8,7 @@ dist
 !.yarn/plugins
 !.yarn/sdks
 !.yarn/versions
+.env*
+!.env.example
+.DS_Store
+Thumbs.db
