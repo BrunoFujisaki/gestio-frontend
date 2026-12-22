@@ -13,7 +13,7 @@
   },
   "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba",
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
     "@hookform/resolvers": "^7.0.24",
     "@tanstack/react-query": "^5.108.9",
     "class-variance-authority": "^0.7.1",

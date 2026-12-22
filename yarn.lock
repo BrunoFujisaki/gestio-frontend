@@ -419,10 +419,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource-variable/geist@npm:^5.3.1":
+"@fontsource-variable/hanken-grotesk@npm:^5.3.1":
   version: 5.3.1
-  resolution: "@fontsource-variable/geist@npm:5.3.1"
-  checksum: 10c0/ece06014113901c9e8d2a7cbd6325459596647f1f2b69c824073591c38312ad18cac80d3bf3c57178931e1b90ce07e6b0dd72e72c80eb2edb5b73a8e3fa30147
+  resolution: "@fontsource-variable/hanken-grotesk@npm:5.3.1"
+  checksum: 10c0/d25d976a21a1f946d56590253b728fe2c2a334566641667c65179c352e2a5c20ab3ae1dc86014951afc1d4dab59b5a52331c51af7674a57ea9e7f22b360ebf31
   languageName: node
   linkType: hard
 
@@ -3096,7 +3096,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "gestio-frontend@workspace:."
   dependencies:
-    "@fontsource-variable/geist": "npm:^5.3.1"
+    "@fontsource-variable/hanken-grotesk": "npm:^5.3.1"
     "@hookform/resolvers": "npm:^7.0.24"
     "@tailwindcss/vite": "npm:^4.3.5"
     "@tanstack/react-query": "npm:^5.108.9"

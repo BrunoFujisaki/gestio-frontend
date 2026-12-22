@@ -1,14 +1,13 @@
 <!--
 Sync Impact Report
-- Version change: 1.0.1 → 2.0.0 (MAJOR: remoção de regras sobre testes)
+- Version change: 2.1.0 → 2.1.1 (PATCH: clarificação do uso de componentes shadcn/ui)
 - Modified principles:
-  - VII. Código sem comentários, em inglês, texto em pt-BR: removida a exceção dos blocos
-    `// Arrange`, `// Act` e `// Assert` e a menção a testes
-- Modified sections:
-  - Stack e Restrições: lista de scripts não cita mais `lint` e `test`
-  - Workflow e Limites de Autonomia: removido o item "pular ou enfraquecer um teste"
-- Histórico: 1.0.1 passou a citar `specs/*/contracts/http-api.md` do `gestio-backend` no
-  Princípio I
+  - VI. UI mobile-first e acessível: elemento com equivalente no shadcn/ui MUST usar esse
+    componente; componente próprio só sem equivalente
+- Modified sections: nenhuma
+- Histórico: 2.1.0 permitiu usar o protótipo de `docs/design-reference.md` como referência, sem
+  prevalecer sobre a constituição, a spec ou pedido do usuário; 2.0.0 removeu as regras sobre testes (Princípio VII, Stack e Restrições, Workflow);
+  1.0.1 passou a citar `specs/*/contracts/http-api.md` do `gestio-backend` no Princípio I
 - Princípios adotados na 1.0.0:
   - I. Backend como fonte da verdade
   - II. Sessão por cookie HttpOnly
@@ -77,12 +76,22 @@ Rationale: validação de cliente é conveniência; o backend continua sendo a v
 
 ### VI. UI mobile-first e acessível
 
-Estilo MUST usar Tailwind e componentes shadcn/ui. Todo layout MUST ser projetado primeiro para
+Estilo MUST usar Tailwind e componentes shadcn/ui. Todo elemento de interface que tenha
+equivalente no shadcn/ui MUST usar esse componente, adicionado pelo CLI do shadcn; componente
+próprio MUST ser criado só quando o shadcn/ui não oferecer um equivalente, e MUST ser composto a
+partir dos componentes do shadcn/ui quando possível. Todo layout MUST ser projetado primeiro para
 tela de celular e expandido com breakpoints (`sm:`, `md:`, `lg:`). Listas MUST ser cards no
 mobile e MAY ser tabelas no desktop. Componentes interativos MUST ser acessíveis por teclado e
 ter rótulo.
 
-Rationale: o sistema é usado em celular e desktop, com prioridade para o celular.
+Telas MAY usar como referência de layout e estilo o protótipo visual registrado em
+`docs/design-reference.md`. A referência MUST NOT prevalecer sobre esta constituição, sobre a
+spec da feature nem sobre pedido explícito do usuário; em conflito, vale nesta ordem:
+constituição, pedido do usuário e spec, protótipo. Todo desvio aprovado em relação ao protótipo
+MUST ser registrado em `docs/design-reference.md`.
+
+Rationale: o sistema é usado em celular e desktop, com prioridade para o celular. O protótipo
+acelera o desenho das telas, mas é guia, não especificação.
 
 ### VII. Código sem comentários, em inglês, texto em pt-BR
 
@@ -139,4 +148,4 @@ versão semântico:
 Todo PR e review MUST verificar conformidade com estes princípios. Violações MUST ser
 justificadas na seção Complexity Tracking do plan.
 
-**Version**: 2.0.0 | **Ratified**: 2026-12-21 | **Last Amended**: 2026-12-21
+**Version**: 2.1.1 | **Ratified**: 2026-12-21 | **Last Amended**: 2026-12-22
