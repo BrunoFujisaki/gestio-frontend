@@ -5,9 +5,12 @@ import { PlaceholderPage } from '@/app/layout/PlaceholderPage'
 import { navDestinations, quickActions } from '@/app/navigation'
 import { RequireAuth } from '@/app/RequireAuth'
 import { LoginPage } from '@/features/auth'
-import { CustomersPage } from '@/features/customers'
+import { CustomerDetailPage, CustomersPage } from '@/features/customers'
 
-const featureRoutes: RouteObject[] = [{ path: '/clientes', element: <CustomersPage /> }]
+const featureRoutes: RouteObject[] = [
+  { path: '/clientes', element: <CustomersPage /> },
+  { path: '/clientes/:customerId', element: <CustomerDetailPage /> },
+]
 
 const implementedPaths = new Set(featureRoutes.map((route) => route.path))
 

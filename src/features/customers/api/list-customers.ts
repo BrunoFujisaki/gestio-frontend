@@ -1,3 +1,4 @@
+import { toQueryString } from '@/features/customers/api/query-string'
 import { request } from '@/shared/api/http-client'
 
 export type CustomerListItem = {
@@ -37,11 +38,5 @@ export type ListCustomersParams = {
 }
 
 export function listCustomers(params: ListCustomersParams): Promise<CustomerPage> {
-  const query = new URLSearchParams()
-  for (const [key, value] of Object.entries(params)) {
-    if (value !== undefined && value !== '') {
-      query.set(key, String(value))
-    }
-  }
-  return request<CustomerPage>(`/customers?${query.toString()}`)
+  return request<CustomerPage>(`/customers?${toQueryString(params)}`)
 }

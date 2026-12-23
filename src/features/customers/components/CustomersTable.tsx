@@ -1,3 +1,4 @@
+import { Link, useLocation } from 'react-router'
 import type { CustomerListItem } from '@/features/customers/api/list-customers'
 import { PendingAmount } from '@/features/customers/components/PendingAmount'
 import { customersMessages } from '@/features/customers/messages'
@@ -10,6 +11,8 @@ type CustomersTableProps = {
 }
 
 export function CustomersTable({ customers }: CustomersTableProps) {
+  const { search } = useLocation()
+
   return (
     <div className="hidden overflow-hidden rounded-xl border bg-card md:block">
       <Table className="min-w-[760px] table-fixed">
@@ -32,10 +35,16 @@ export function CustomersTable({ customers }: CustomersTableProps) {
         </TableHeader>
         <TableBody>
           {customers.map((customer) => (
-            <TableRow key={customer.id}>
+            <TableRow key={customer.id} className="relative cursor-pointer">
               <TableCell className="px-4 py-3">
                 <div className="truncate font-semibold" title={customer.name}>
-                  {customer.name}
+                  <Link
+                    to={`/clientes/${customer.id}`}
+                    state={{ listSearch: search }}
+                    className="rounded-sm outline-none after:absolute after:inset-0 hover:underline hover:underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+                  >
+                    {customer.name}
+                  </Link>
                 </div>
                 <div className="text-muted-foreground tabular-nums">
                   {customersMessages.cpfLabel}: {customer.maskedCpf ?? customersMessages.cpfMissing}

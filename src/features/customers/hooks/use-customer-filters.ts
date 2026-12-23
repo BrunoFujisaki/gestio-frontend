@@ -7,7 +7,8 @@ import type {
 } from '@/features/customers/api/list-customers'
 import { customersPageSize } from '@/features/customers/hooks/use-customers'
 import { cpfLength, onlyCpfDigits } from '@/shared/lib/format-cpf'
-import { addDays, parseIsoDate, toIsoDate } from '@/shared/lib/format-date'
+import { parseIsoDate, toIsoDate } from '@/shared/lib/format-date'
+import { toPeriodParams } from '@/shared/lib/period'
 
 export const nameSearchMinLength = 3
 
@@ -91,8 +92,7 @@ export function toListCustomersParams(filters: CustomerFilters, page: number): L
     cpf: filters.cpf.length === cpfLength ? filters.cpf : undefined,
     status: filters.status === 'active' ? undefined : filters.status,
     sort: filters.sort === 'name' ? undefined : filters.sort,
-    from: filters.from ? `${toIsoDate(filters.from)}T00:00:00` : undefined,
-    to: filters.to ? `${toIsoDate(addDays(filters.to, 1))}T00:00:00` : undefined,
+    ...toPeriodParams(filters.from, filters.to),
   }
 }
 

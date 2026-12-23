@@ -9,6 +9,16 @@
     --font-heading: var(--font-sans);
     --font-sans: 'Hanken Grotesk Variable', sans-serif;
     --color-link: var(--link);
+    --color-hero: var(--hero);
+    --color-hero-foreground: var(--hero-foreground);
+    --color-hero-muted: var(--hero-muted);
+    --color-status-paid: var(--status-paid);
+    --color-status-paid-foreground: var(--status-paid-foreground);
+    --color-status-partial: var(--status-partial);
+    --color-status-partial-foreground: var(--status-partial-foreground);
+    --color-status-pending: var(--status-pending);
+    --color-status-pending-foreground: var(--status-pending-foreground);
+    --color-credit: var(--credit);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -84,6 +94,16 @@
     --sidebar-border: #DDE3EC;
     --sidebar-ring: #2F62B5;
     --link: #14284B;
+    --hero: #14284B;
+    --hero-foreground: #FFFFFF;
+    --hero-muted: #C7D4EA;
+    --status-paid: #E1EAF8;
+    --status-paid-foreground: #1F4E96;
+    --status-partial: #FBECCB;
+    --status-partial-foreground: #6E4400;
+    --status-pending: #EEECE8;
+    --status-pending-foreground: #57534A;
+    --credit: #1F4E96;
 }
 
 .dark {
@@ -120,6 +140,16 @@
     --sidebar-border: #2A3956;
     --sidebar-ring: #5B8DEB;
     --link: #A9C8FF;
+    --hero: #1A2F5A;
+    --hero-foreground: #FFFFFF;
+    --hero-muted: #C7D4EA;
+    --status-paid: #1E3764;
+    --status-paid-foreground: #8FB8FF;
+    --status-partial: #443510;
+    --status-partial-foreground: #F6D07C;
+    --status-pending: #343B4A;
+    --status-pending-foreground: #CBD0DA;
+    --credit: #8FB8FF;
 }
 
 @layer base {

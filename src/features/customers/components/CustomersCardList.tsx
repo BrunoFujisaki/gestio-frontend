@@ -1,3 +1,4 @@
+import { Link, useLocation } from 'react-router'
 import type { CustomerListItem } from '@/features/customers/api/list-customers'
 import { PendingAmount } from '@/features/customers/components/PendingAmount'
 import { customersMessages } from '@/features/customers/messages'
@@ -24,13 +25,26 @@ function Detail({ label, value }: DetailProps) {
 }
 
 export function CustomersCardList({ customers }: CustomersCardListProps) {
+  const { search } = useLocation()
+
   return (
     <ul className="flex flex-col gap-3 md:hidden">
       {customers.map((customer) => (
         <li key={customer.id}>
-          <Card size="sm">
+          <Card
+            size="sm"
+            className="relative transition-colors hover:bg-accent has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring/50"
+          >
             <CardHeader>
-              <CardTitle className="truncate text-base font-semibold">{customer.name}</CardTitle>
+              <CardTitle className="truncate text-base font-semibold">
+                <Link
+                  to={`/clientes/${customer.id}`}
+                  state={{ listSearch: search }}
+                  className="outline-none after:absolute after:inset-0"
+                >
+                  {customer.name}
+                </Link>
+              </CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col gap-3">
               <div className="flex flex-col gap-1">

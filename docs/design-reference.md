@@ -47,5 +47,12 @@ Registre aqui tudo o que deve ser diferente do protótipo, com a data e a tela a
 | 2026-12-22 | Clientes | Colunas Cliente (com contato e cidade), Telefone, Última compra, Comprado, Pago e Saldo devedor | Só o que `GET /customers` devolve: nome com CPF mascarado abaixo, data de cadastro, comprado no período, pago no período e em aberto no período (`pendingInPeriod`; zero aparece como "Em dia"), sem o saldo devedor atual (`currentBalance`). Saem contato, cidade, telefone e última compra, e o saldo não traz a nota de atraso |
 | 2026-12-22 | Clientes | Subtítulo com o total devido e o total vencido | Subtítulo com a quantidade de clientes |
 | 2026-12-22 | Clientes | Lista todos os clientes de uma vez | 20 por página, com "Anterior" e "Próxima" (`?pagina=N`) |
-| 2026-12-22 | Clientes | Linha abre a ficha do cliente | Linhas sem ação até existir a ficha |
 | 2026-12-22 | Clientes (e futuras listagens) | Filtros soltos entre o cabeçalho e a lista | Filtros dentro de um card sem título, com "Limpar filtros" no fim da última linha, montado com os componentes reutilizáveis de `src/shared/components/filters/` |
+| 2026-12-22 | Clientes | Linha abre a ficha do cliente | Abre a ficha pelo nome (tabela) ou pelo card inteiro (celular); "← Clientes" volta com os filtros da listagem |
+| 2026-12-22 | Ficha do cliente | Subtítulo com contato, telefone e cidade | CPF completo formatado e "Cliente desde"; o backend não tem contato, telefone nem cidade |
+| 2026-12-22 | Ficha do cliente | Resumo com saldo devedor, uso do limite de crédito, Comprado, Pago e Vencido | Só o saldo devedor atual (`/balance`) e as observações; não há limite nem vencimento, e os totais por cliente ficam para depois |
+| 2026-12-22 | Ficha do cliente | Botões "Nova venda" e "Registrar pagamento" | Não exibe ações nesta entrega |
+| 2026-12-22 | Ficha do cliente | Compras com itens por nome, situação "Vencida" e prazo | "N itens", situação Paga, Parcial, Pendente ou Cancelada e "Falta R$ X"; sem prazo, porque a venda não tem vencimento |
+| 2026-12-22 | Ficha do cliente | Extrato com coluna de saldo devedor após cada lançamento | Sem saldo acumulado: a API não informa e o frontend não calcula dinheiro (Princípio I) |
+| 2026-12-22 | Ficha do cliente | Sem filtro de período | Filtro De/Até (`?de=`/`?ate=`) para Compras e Extrato; o saldo não muda com ele |
+| 2026-12-22 | Ficha do cliente (celular) | Faixa azul de ponta a ponta com "Voltar", nome e saldo | Mesmo cabeçalho do desktop e o resumo em card arredondado |
