@@ -1,6 +1,7 @@
 import { ChevronLeft } from 'lucide-react'
 import { Link } from 'react-router'
 import type { CustomerDetail } from '@/features/customers/api/get-customer'
+import { CustomerActions } from '@/features/customers/components/detail/CustomerActions'
 import { customerDetailMessages } from '@/features/customers/messages'
 import { formatCpfInput } from '@/shared/lib/format-cpf'
 import { formatMonthYear } from '@/shared/lib/format-date'
@@ -35,19 +36,22 @@ export function CustomerDetailHeader({ customer, backTo }: CustomerDetailHeaderP
     <header className="flex flex-col gap-1.5">
       <BackToCustomersLink to={backTo} />
       {customer ? (
-        <>
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-3xl leading-tight font-bold tracking-tight">{customer.name}</h1>
-            {!customer.isActive && <Badge variant="outline">{messages.inactive}</Badge>}
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="text-3xl leading-tight font-bold tracking-tight break-words">{customer.name}</h1>
+              {!customer.isActive && <Badge variant="outline">{messages.inactive}</Badge>}
+            </div>
+            <p className="text-muted-foreground">
+              <span className="tabular-nums">
+                {customer.cpf ? messages.cpf(formatCpfInput(customer.cpf)) : messages.cpfMissing}
+              </span>
+              {' · '}
+              {messages.customerSince(formatMonthYear(customer.createdAt))}
+            </p>
           </div>
-          <p className="text-muted-foreground">
-            <span className="tabular-nums">
-              {customer.cpf ? messages.cpf(formatCpfInput(customer.cpf)) : messages.cpfMissing}
-            </span>
-            {' · '}
-            {messages.customerSince(formatMonthYear(customer.createdAt))}
-          </p>
-        </>
+          <CustomerActions customer={customer} />
+        </div>
       ) : (
         <div aria-hidden="true" className="flex flex-col gap-2">
           <Skeleton className="h-9 w-64" />

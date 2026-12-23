@@ -1,17 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { getCustomer } from '@/features/customers/api/get-customer'
 import { getCustomerBalance } from '@/features/customers/api/get-customer-balance'
-import { ApiError } from '@/shared/api/errors'
-
-const maxRetries = 2
-
-export function isNotFound(error: unknown): boolean {
-  return error instanceof ApiError && error.status === 404
-}
-
-function retryUnlessNotFound(failureCount: number, error: unknown): boolean {
-  return !isNotFound(error) && failureCount < maxRetries
-}
+import { retryUnlessNotFound } from '@/shared/api/errors'
 
 export function useCustomer(customerId: string) {
   return useQuery({

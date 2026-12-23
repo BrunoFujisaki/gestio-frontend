@@ -39,3 +39,14 @@ export function getErrorMessages(error: unknown): string[] {
 
   return [sharedMessages.unexpectedError]
 }
+
+const notFoundStatus = 404
+const maxQueryRetries = 2
+
+export function isNotFound(error: unknown): boolean {
+  return error instanceof ApiError && error.status === notFoundStatus
+}
+
+export function retryUnlessNotFound(failureCount: number, error: unknown): boolean {
+  return !isNotFound(error) && failureCount < maxQueryRetries
+}

@@ -1,6 +1,7 @@
 export const customersMessages = {
   title: 'Clientes',
   count: (total: number) => (total === 1 ? '1 cliente' : `${total} clientes`),
+  newCustomer: 'Novo cliente',
   nameColumn: 'Cliente',
   cpfColumn: 'CPF',
   createdAtColumn: 'Cliente desde',
@@ -37,11 +38,6 @@ export const customersMessages = {
   loadErrorTitle: 'Não foi possível carregar os clientes.',
   retry: 'Tentar de novo',
   paginationLabel: 'Páginas de clientes',
-  previousPage: 'Anterior',
-  nextPage: 'Próxima',
-  previousPageLabel: 'Ir para a página anterior',
-  nextPageLabel: 'Ir para a próxima página',
-  pageStatus: (page: number, totalPages: number) => `Página ${page} de ${totalPages}`,
 } as const
 
 export const customerDetailMessages = {
@@ -101,4 +97,42 @@ export const customerDetailMessages = {
   newerPage: 'Mais recentes',
   olderPage: 'Mais antigos',
   pageStatus: (page: number, totalPages: number) => `Página ${page} de ${totalPages}`,
+} as const
+
+export const customerFormMessages = {
+  newTitle: 'Novo cliente',
+  editTitle: 'Editar cliente',
+  dialogDescription: 'Preencha os dados do cliente.',
+  nameLabel: 'Nome',
+  namePlaceholder: 'Ex.: Padaria Santa Rita',
+  cpfLabel: 'CPF',
+  cpfPlaceholder: '000.000.000-00',
+  cpfRemoveHint: 'Apague o CPF para removê-lo do cadastro.',
+  notesLabel: 'Observações',
+  notesPlaceholder: 'Ex.: paga toda sexta',
+  notesCount: (length: number) => `${length.toLocaleString('pt-BR')}/1.000`,
+  optional: '(opcional)',
+  nameRequired: 'O nome é obrigatório.',
+  nameTooLong: 'O nome deve ter no máximo 150 caracteres.',
+  cpfIncomplete: 'Digite os 11 números do CPF.',
+  notesTooLong: 'As observações devem ter no máximo 1.000 caracteres.',
+  create: 'Cadastrar cliente',
+  creating: 'Cadastrando…',
+  save: 'Salvar alterações',
+  saving: 'Salvando…',
+  inactiveTitle: 'Este cliente está inativo.',
+  inactiveDescription: 'Reative o cliente para editar os dados.',
+} as const
+
+export const customerActionsMessages = {
+  edit: 'Editar',
+  deactivate: 'Inativar',
+  reactivate: 'Reativar',
+  reactivating: 'Reativando…',
+  deactivateTitle: (name: string) => `Inativar ${name}?`,
+  deactivateDescription:
+    'O cliente sai da lista de ativos e não pode ser editado enquanto estiver inativo. As compras e o extrato continuam guardados, e você pode reativá-lo quando quiser.',
+  deactivateConfirm: 'Inativar cliente',
+  deactivating: 'Inativando…',
+  cancel: 'Cancelar',
 } as const

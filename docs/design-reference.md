@@ -38,10 +38,10 @@ Registre aqui tudo o que deve ser diferente do protótipo, com a data e a tela a
 | 2026-12-22 | Barra lateral | Selo com a quantidade de atrasos em "A receber" | Não exibe; fica para a feature de A receber |
 | 2026-12-22 | Barra lateral recolhida | Símbolo do logotipo | Letra "G" em um quadrado da cor primária |
 | 2026-12-22 | Barra lateral | Hover sutil, diferente do fundo do item ativo | Hover e item ativo com o mesmo fundo; o ativo se distingue pelo negrito |
-| 2026-12-22 | Registrar (celular) | Entrada, Saída, Receber e Cliente abrem janelas sobre a tela | Abrem telas próprias, provisórias até a feature de cada ação |
+| 2026-12-23 | Registrar (celular) | Entrada, Saída, Receber e Cliente abrem janelas sobre a tela | Abrem telas próprias: Cliente abre o cadastro em `/clientes/novo`; as demais são provisórias até a feature de cada ação |
 | 2026-12-22 | Nova venda (celular) | Ocupa a tela inteira, sem Tab Bar | Tela provisória com a Tab Bar; a feature de vendas decide |
 | 2026-12-22 | Área interna | Conteúdo com largura máxima de 1320 px, centralizado | Conteúdo ocupa toda a largura ao lado da barra lateral, só com o espaçamento interno |
-| 2026-12-22 | Clientes | Botão "Novo cliente" no cabeçalho, com modal de cadastro | Não exibe; o cadastro fica para a feature própria |
+| 2026-12-23 | Clientes | Botão "Novo cliente" no cabeçalho abre o modal de cadastro em qualquer tela | No desktop (768 px ou mais) abre o modal; no celular abre a tela `/clientes/novo`. Ao cadastrar, vai para a ficha do cliente |
 | 2026-12-22 | Clientes | Busca por nome ou cidade e abas "Todos", "Com saldo devedor" e "Em atraso" | Busca por nome (mínimo de 3 letras), campo de CPF com máscara, situação (Ativos, Inativos, Todos), período das compras (De e Até) e ordenação (Nome ou Quem mais deve), todos na URL. Sem as abas de saldo e atraso: o backend não filtra por elas |
 | 2026-12-22 | Clientes | Quadrado com as iniciais do nome ao lado de cada cliente | Não exibe |
 | 2026-12-22 | Clientes | Colunas Cliente (com contato e cidade), Telefone, Última compra, Comprado, Pago e Saldo devedor | Só o que `GET /customers` devolve: nome com CPF mascarado abaixo, data de cadastro, comprado no período, pago no período e em aberto no período (`pendingInPeriod`; zero aparece como "Em dia"), sem o saldo devedor atual (`currentBalance`). Saem contato, cidade, telefone e última compra, e o saldo não traz a nota de atraso |
@@ -51,7 +51,9 @@ Registre aqui tudo o que deve ser diferente do protótipo, com a data e a tela a
 | 2026-12-22 | Clientes | Linha abre a ficha do cliente | Abre a ficha pelo nome (tabela) ou pelo card inteiro (celular); "← Clientes" volta com os filtros da listagem |
 | 2026-12-22 | Ficha do cliente | Subtítulo com contato, telefone e cidade | CPF completo formatado e "Cliente desde"; o backend não tem contato, telefone nem cidade |
 | 2026-12-22 | Ficha do cliente | Resumo com saldo devedor, uso do limite de crédito, Comprado, Pago e Vencido | Só o saldo devedor atual (`/balance`) e as observações; não há limite nem vencimento, e os totais por cliente ficam para depois |
-| 2026-12-22 | Ficha do cliente | Botões "Nova venda" e "Registrar pagamento" | Não exibe ações nesta entrega |
+| 2026-12-23 | Ficha do cliente | Botões "Inativar"/"Reativar", "Editar", "Nova venda" e "Registrar pagamento"; inativar acontece direto, sem confirmação | Só "Inativar" e "Editar" (cliente inativo mostra só "Reativar"); "Inativar" pede confirmação. "Nova venda" e "Registrar pagamento" ficam para as features próprias |
+| 2026-12-23 | Editar cliente | Modal de edição em qualquer tela | No desktop abre o modal; no celular abre a tela `/clientes/:id/editar`. Cliente inativo não é editado: a tela pede para reativar antes |
+| 2026-12-23 | Cliente (cadastro, edição e situação) | Aviso flutuante "Cliente cadastrado", "Cliente atualizado", "Cliente inativado" ou "Cliente reativado" | Sem aviso flutuante: o cadastro abre a ficha, a edição fecha o modal com a ficha já atualizada e a situação aparece no selo "Inativo" e no botão da ficha |
 | 2026-12-22 | Ficha do cliente | Compras com itens por nome, situação "Vencida" e prazo | "N itens", situação Paga, Parcial, Pendente ou Cancelada e "Falta R$ X"; sem prazo, porque a venda não tem vencimento |
 | 2026-12-22 | Ficha do cliente | Extrato com coluna de saldo devedor após cada lançamento | Sem saldo acumulado: a API não informa e o frontend não calcula dinheiro (Princípio I) |
 | 2026-12-22 | Ficha do cliente | Sem filtro de período | Filtro De/Até (`?de=`/`?ate=`) para Compras e Extrato; o saldo não muda com ele |

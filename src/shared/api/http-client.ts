@@ -3,7 +3,7 @@ import { ApiError, NetworkError, type ApiErrorItem } from '@/shared/api/errors'
 const apiBasePath = '/api/v1'
 
 type RequestOptions = {
-  method?: 'GET' | 'POST'
+  method?: 'GET' | 'POST' | 'PUT'
   body?: unknown
 }
 
