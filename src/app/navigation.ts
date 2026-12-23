@@ -3,6 +3,7 @@ import {
   ArrowUpFromLine,
   HandCoins,
   LayoutDashboard,
+  Package,
   Plus,
   ReceiptText,
   ShoppingCart,
@@ -14,7 +15,7 @@ import {
 import { matchPath } from 'react-router'
 import { navigationMessages } from '@/app/messages'
 
-export type NavDestinationId = 'dashboard' | 'sales' | 'customers' | 'finance' | 'receivables'
+export type NavDestinationId = 'dashboard' | 'sales' | 'customers' | 'products' | 'finance' | 'receivables'
 
 export type NavDestination = {
   id: NavDestinationId
@@ -24,11 +25,17 @@ export type NavDestination = {
 }
 
 export type TabItem = {
-  id: 'home' | 'sales' | 'register' | 'cash' | 'customers'
+  id: 'home' | 'sales' | 'register' | 'cash' | 'records'
   label: string
   to: string | null
   activeFor: NavDestinationId[]
+  sections?: NavDestinationId[]
   icon: LucideIcon
+}
+
+export type SectionSwitch = {
+  label: string
+  destinations: NavDestination[]
 }
 
 export type QuickAction = {
@@ -43,9 +50,12 @@ export const navDestinations: NavDestination[] = [
   { id: 'dashboard', path: '/', label: navigationMessages.dashboard, icon: LayoutDashboard },
   { id: 'sales', path: '/vendas', label: navigationMessages.sales, icon: ReceiptText },
   { id: 'customers', path: '/clientes', label: navigationMessages.customers, icon: Users },
+  { id: 'products', path: '/produtos', label: navigationMessages.products, icon: Package },
   { id: 'finance', path: '/financeiro', label: navigationMessages.finance, icon: Wallet },
   { id: 'receivables', path: '/a-receber', label: navigationMessages.receivables, icon: HandCoins },
 ]
+
+const recordsSections: NavDestinationId[] = ['customers', 'products']
 
 export const tabItems: TabItem[] = [
   { id: 'home', label: navigationMessages.home, to: '/', activeFor: ['dashboard'], icon: LayoutDashboard },
@@ -58,7 +68,14 @@ export const tabItems: TabItem[] = [
     activeFor: ['finance', 'receivables'],
     icon: Wallet,
   },
-  { id: 'customers', label: navigationMessages.customers, to: '/clientes', activeFor: ['customers'], icon: Users },
+  {
+    id: 'records',
+    label: navigationMessages.records,
+    to: '/clientes',
+    activeFor: recordsSections,
+    sections: recordsSections,
+    icon: Users,
+  },
 ]
 
 export const quickActions: QuickAction[] = [
@@ -106,4 +123,16 @@ export function getActiveDestination(pathname: string): NavDestinationId | null 
     matchPath({ path: destination.path, end: destination.path === '/' }, pathname),
   )
   return match?.id ?? null
+}
+
+export function getSectionSwitch(pathname: string): SectionSwitch | null {
+  const current = navDestinations.find((destination) => destination.path === pathname)
+  const tab = current ? tabItems.find((item) => item.sections?.includes(current.id)) : undefined
+  if (!tab?.sections) {
+    return null
+  }
+  return {
+    label: tab.label,
+    destinations: tab.sections.flatMap((id) => navDestinations.filter((destination) => destination.id === id)),
+  }
 }

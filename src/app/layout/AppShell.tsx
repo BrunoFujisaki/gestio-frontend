@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { AppSidebar } from '@/app/layout/AppSidebar'
 import { MobileHomeHeader } from '@/app/layout/MobileHomeHeader'
+import { SectionSwitcher } from '@/app/layout/SectionSwitcher'
 import { TabBar } from '@/app/layout/TabBar'
 import { useEditableFocus } from '@/shared/lib/hooks/use-editable-focus'
 import { useMediaQuery } from '@/shared/lib/hooks/use-media-query'
@@ -28,6 +29,7 @@ export function AppShell() {
         <AppSidebar />
         <SidebarInset className="pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0">
           {isMobile && pathname === '/' && <MobileHomeHeader />}
+          {isMobile && <SectionSwitcher />}
           <Outlet />
         </SidebarInset>
         {isMobile && !editing && <TabBar />}

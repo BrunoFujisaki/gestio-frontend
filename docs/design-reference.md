@@ -58,3 +58,12 @@ Registre aqui tudo o que deve ser diferente do protótipo, com a data e a tela a
 | 2026-12-22 | Ficha do cliente | Extrato com coluna de saldo devedor após cada lançamento | Sem saldo acumulado: a API não informa e o frontend não calcula dinheiro (Princípio I) |
 | 2026-12-22 | Ficha do cliente | Sem filtro de período | Filtro De/Até (`?de=`/`?ate=`) para Compras e Extrato; o saldo não muda com ele |
 | 2026-12-22 | Ficha do cliente (celular) | Faixa azul de ponta a ponta com "Voltar", nome e saldo | Mesmo cabeçalho do desktop e o resumo em card arredondado |
+| 2026-12-23 | Produtos | Quadrado colorido com ícone ao lado do nome | Não exibe |
+| 2026-12-23 | Produtos | Coluna "Atualizado" com data relativa ("há 3 dias") | Coluna "Atualizado em" com a data (dd/mm/aaaa) |
+| 2026-12-23 | Produtos | Subtítulo "Mudar o preço não altera vendas já registradas" | Mesmo subtítulo, precedido da quantidade de produtos |
+| 2026-12-23 | Produtos | Lista todos os produtos de uma vez | 20 por página, com "Anterior" e "Próxima" (`?pagina=N`); busca (`?nome=`) e situação (`?situacao=`) na URL |
+| 2026-12-23 | Produtos | "Novo produto" e "Editar" abrem modal em qualquer tela; inativar acontece direto, sem confirmação | No desktop abrem o modal; no celular abrem as telas `/produtos/novo` e `/produtos/:id/editar`. "Inativar" pede confirmação |
+| 2026-12-23 | Produtos (celular) | Tocar no card abre o modal de edição, com "Inativar produto"/"Reativar produto" | Abre a tela de edição, com o botão de situação depois do formulário |
+| 2026-12-23 | Produtos | Campo de preço livre, com "0,00" de exemplo | Máscara de dinheiro: os números entram pela direita (1990 vira 19,90) |
+| 2026-12-23 | Produtos | Aviso flutuante "Produto cadastrado", "Produto atualizado", "Produto inativado" ou "Produto reativado" | Sem aviso flutuante: o modal fecha e a lista se atualiza |
+| 2026-12-23 | Cadastros (celular) | Alternância Clientes/Produtos no topo da área | Aparece só nas listas (`/clientes` e `/produtos`), não na ficha nem nos formulários. O agrupamento fica em `src/app/navigation.ts` (`sections` da aba) |
