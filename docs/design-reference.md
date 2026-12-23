@@ -41,3 +41,11 @@ Registre aqui tudo o que deve ser diferente do protótipo, com a data e a tela a
 | 2026-12-22 | Registrar (celular) | Entrada, Saída, Receber e Cliente abrem janelas sobre a tela | Abrem telas próprias, provisórias até a feature de cada ação |
 | 2026-12-22 | Nova venda (celular) | Ocupa a tela inteira, sem Tab Bar | Tela provisória com a Tab Bar; a feature de vendas decide |
 | 2026-12-22 | Área interna | Conteúdo com largura máxima de 1320 px, centralizado | Conteúdo ocupa toda a largura ao lado da barra lateral, só com o espaçamento interno |
+| 2026-12-22 | Clientes | Botão "Novo cliente" no cabeçalho, com modal de cadastro | Não exibe; o cadastro fica para a feature própria |
+| 2026-12-22 | Clientes | Busca por nome ou cidade e abas "Todos", "Com saldo devedor" e "Em atraso" | Busca por nome (mínimo de 3 letras), campo de CPF com máscara, situação (Ativos, Inativos, Todos), período das compras (De e Até) e ordenação (Nome ou Quem mais deve), todos na URL. Sem as abas de saldo e atraso: o backend não filtra por elas |
+| 2026-12-22 | Clientes | Quadrado com as iniciais do nome ao lado de cada cliente | Não exibe |
+| 2026-12-22 | Clientes | Colunas Cliente (com contato e cidade), Telefone, Última compra, Comprado, Pago e Saldo devedor | Só o que `GET /customers` devolve: nome com CPF mascarado abaixo, data de cadastro, comprado no período, pago no período e em aberto no período (`pendingInPeriod`; zero aparece como "Em dia"), sem o saldo devedor atual (`currentBalance`). Saem contato, cidade, telefone e última compra, e o saldo não traz a nota de atraso |
+| 2026-12-22 | Clientes | Subtítulo com o total devido e o total vencido | Subtítulo com a quantidade de clientes |
+| 2026-12-22 | Clientes | Lista todos os clientes de uma vez | 20 por página, com "Anterior" e "Próxima" (`?pagina=N`) |
+| 2026-12-22 | Clientes | Linha abre a ficha do cliente | Linhas sem ação até existir a ficha |
+| 2026-12-22 | Clientes (e futuras listagens) | Filtros soltos entre o cabeçalho e a lista | Filtros dentro de um card sem título, com "Limpar filtros" no fim da última linha, montado com os componentes reutilizáveis de `src/shared/components/filters/` |

@@ -5,12 +5,19 @@ import { PlaceholderPage } from '@/app/layout/PlaceholderPage'
 import { navDestinations, quickActions } from '@/app/navigation'
 import { RequireAuth } from '@/app/RequireAuth'
 import { LoginPage } from '@/features/auth'
+import { CustomersPage } from '@/features/customers'
+
+const featureRoutes: RouteObject[] = [{ path: '/clientes', element: <CustomersPage /> }]
+
+const implementedPaths = new Set(featureRoutes.map((route) => route.path))
 
 const placeholderRoutes: RouteObject[] = [
-  ...navDestinations.map((destination) => ({
-    path: destination.path,
-    element: <PlaceholderPage title={destination.label} />,
-  })),
+  ...navDestinations
+    .filter((destination) => !implementedPaths.has(destination.path))
+    .map((destination) => ({
+      path: destination.path,
+      element: <PlaceholderPage title={destination.label} />,
+    })),
   ...quickActions.map((action) => ({
     path: action.path,
     element: <PlaceholderPage title={action.title} />,
@@ -24,7 +31,7 @@ export const router = createBrowserRouter([
   },
   {
     element: <RequireAuth />,
-    children: [{ element: <AppShell />, children: placeholderRoutes }],
+    children: [{ element: <AppShell />, children: [...featureRoutes, ...placeholderRoutes] }],
   },
   { path: '*', element: <Navigate to="/" replace /> },
 ])
