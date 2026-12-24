@@ -7,8 +7,10 @@ import { RequireAuth } from '@/app/RequireAuth'
 import { LoginPage } from '@/features/auth'
 import { CustomerDetailPage, CustomersPage, EditCustomerPage, NewCustomerPage } from '@/features/customers'
 import { EditProductPage, NewProductPage, ProductsPage } from '@/features/products'
+import { SalesPage } from '@/features/sales'
 
 const featureRoutes: RouteObject[] = [
+  { path: '/vendas', element: <SalesPage /> },
   { path: '/clientes', element: <CustomersPage /> },
   { path: '/clientes/novo', element: <NewCustomerPage /> },
   { path: '/clientes/:customerId', element: <CustomerDetailPage /> },
