@@ -1,4 +1,4 @@
-import { toQueryString } from '@/features/customers/api/query-string'
+import { toQueryString } from '@/shared/api/query-string'
 import { request } from '@/shared/api/http-client'
 
 export type CustomerListItem = {

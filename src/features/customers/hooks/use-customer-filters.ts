@@ -9,8 +9,12 @@ import { customersPageSize } from '@/features/customers/hooks/use-customers'
 import { cpfLength, onlyCpfDigits } from '@/shared/lib/format-cpf'
 import { parseIsoDate, toIsoDate } from '@/shared/lib/format-date'
 import { toPeriodParams } from '@/shared/lib/period'
-
-export const nameSearchMinLength = 3
+import {
+  nameSearchMinLength,
+  parsePageParam,
+  readMappedParam,
+  writeSearchParam,
+} from '@/shared/lib/search-params'
 
 export type CustomerFilters = {
   name: string
@@ -44,22 +48,6 @@ const sortToUrl: Record<CustomerSortParam, string | null> = {
   balance: 'saldo',
 }
 
-function fromUrl<T extends string>(map: Record<T, string | null>, value: string | null, fallback: T): T {
-  const entry = Object.entries(map).find(([, urlValue]) => urlValue !== null && urlValue === value)
-  return entry ? (entry[0] as T) : fallback
-}
-
-function parsePage(value: string | null): number | null {
-  if (value === null) {
-    return 1
-  }
-  if (!/^\d+$/.test(value)) {
-    return null
-  }
-  const page = Number(value)
-  return page >= 1 ? page : null
-}
-
 function readFilters(searchParams: URLSearchParams): CustomerFilters {
   const from = parseIsoDate(searchParams.get(params.from))
   const to = parseIsoDate(searchParams.get(params.to))
@@ -67,18 +55,10 @@ function readFilters(searchParams: URLSearchParams): CustomerFilters {
   return {
     name: searchParams.get(params.name) ?? '',
     cpf: onlyCpfDigits(searchParams.get(params.cpf) ?? ''),
-    status: fromUrl(statusToUrl, searchParams.get(params.status), 'active'),
-    sort: fromUrl(sortToUrl, searchParams.get(params.sort), 'name'),
+    status: readMappedParam(statusToUrl, searchParams.get(params.status), 'active'),
+    sort: readMappedParam(sortToUrl, searchParams.get(params.sort), 'name'),
     from,
     to: from && to && to < from ? null : to,
-  }
-}
-
-function writeFilter(searchParams: URLSearchParams, key: string, value: string | null) {
-  if (value) {
-    searchParams.set(key, value)
-  } else {
-    searchParams.delete(key)
   }
 }
 
@@ -100,7 +80,7 @@ export function useCustomerFilters() {
   const { pathname } = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
   const filters = useMemo(() => readFilters(searchParams), [searchParams])
-  const requestedPage = parsePage(searchParams.get(params.page))
+  const requestedPage = parsePageParam(searchParams.get(params.page))
 
   const setFilters = useCallback(
     (patch: CustomerFiltersPatch, options: { replace?: boolean } = {}) => {
@@ -108,12 +88,12 @@ export function useCustomerFilters() {
         (current) => {
           const next = new URLSearchParams(current)
           next.delete(params.page)
-          if ('name' in patch) writeFilter(next, params.name, patch.name ?? null)
-          if ('cpf' in patch) writeFilter(next, params.cpf, patch.cpf ?? null)
-          if (patch.status) writeFilter(next, params.status, statusToUrl[patch.status])
-          if (patch.sort) writeFilter(next, params.sort, sortToUrl[patch.sort])
-          if ('from' in patch) writeFilter(next, params.from, patch.from ? toIsoDate(patch.from) : null)
-          if ('to' in patch) writeFilter(next, params.to, patch.to ? toIsoDate(patch.to) : null)
+          if ('name' in patch) writeSearchParam(next, params.name, patch.name ?? null)
+          if ('cpf' in patch) writeSearchParam(next, params.cpf, patch.cpf ?? null)
+          if (patch.status) writeSearchParam(next, params.status, statusToUrl[patch.status])
+          if (patch.sort) writeSearchParam(next, params.sort, sortToUrl[patch.sort])
+          if ('from' in patch) writeSearchParam(next, params.from, patch.from ? toIsoDate(patch.from) : null)
+          if ('to' in patch) writeSearchParam(next, params.to, patch.to ? toIsoDate(patch.to) : null)
           return next
         },
         { replace: options.replace },
@@ -127,7 +107,7 @@ export function useCustomerFilters() {
   const pageHref = useCallback(
     (page: number) => {
       const next = new URLSearchParams(searchParams)
-      writeFilter(next, params.page, page === 1 ? null : String(page))
+      writeSearchParam(next, params.page, page === 1 ? null : String(page))
       const query = next.toString()
       return query ? `${pathname}?${query}` : pathname
     },

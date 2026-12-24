@@ -7,4 +7,11 @@ export const sharedMessages = {
   useDarkTheme: 'Usar tema escuro',
   useLightTheme: 'Usar tema claro',
   brandName: 'Gestio',
+  close: 'Fechar',
+  back: 'Voltar',
+  previousPage: 'Anterior',
+  nextPage: 'Próxima',
+  previousPageLabel: 'Ir para a página anterior',
+  nextPageLabel: 'Ir para a próxima página',
+  pageStatus: (page: number, totalPages: number) => `Página ${page} de ${totalPages}`,
 } as const

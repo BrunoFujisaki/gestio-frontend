@@ -1,9 +1,5 @@
 import type { CustomerSortParam, CustomerStatusParam } from '@/features/customers/api/list-customers'
-import {
-  nameSearchMinLength,
-  type CustomerFilters,
-  type CustomerFiltersPatch,
-} from '@/features/customers/hooks/use-customer-filters'
+import type { CustomerFilters, CustomerFiltersPatch } from '@/features/customers/hooks/use-customer-filters'
 import { customersMessages } from '@/features/customers/messages'
 import {
   ClearFiltersButton,
@@ -15,6 +11,7 @@ import {
   ToggleFilter,
   type ToggleFilterOption,
 } from '@/shared/components/filters'
+import { nameSearchMinLength } from '@/shared/lib/search-params'
 
 const nameMaxLength = 150
 

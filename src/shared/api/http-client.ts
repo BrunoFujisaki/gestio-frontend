@@ -1,9 +1,10 @@
 import { ApiError, NetworkError, type ApiErrorItem } from '@/shared/api/errors'
+import { stringifyJsonBody } from '@/shared/api/json-body'
 
 const apiBasePath = '/api/v1'
 
 type RequestOptions = {
-  method?: 'GET' | 'POST'
+  method?: 'GET' | 'POST' | 'PUT'
   body?: unknown
 }
 
@@ -44,7 +45,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
       method: options.method ?? 'GET',
       credentials: 'include',
       headers,
-      body: hasBody ? JSON.stringify(options.body) : undefined,
+      body: hasBody ? stringifyJsonBody(options.body) : undefined,
     })
   } catch {
     throw new NetworkError()
