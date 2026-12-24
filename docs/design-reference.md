@@ -67,3 +67,10 @@ Registre aqui tudo o que deve ser diferente do protótipo, com a data e a tela a
 | 2026-12-23 | Produtos | Campo de preço livre, com "0,00" de exemplo | Máscara de dinheiro: os números entram pela direita (1990 vira 19,90) |
 | 2026-12-23 | Produtos | Aviso flutuante "Produto cadastrado", "Produto atualizado", "Produto inativado" ou "Produto reativado" | Sem aviso flutuante: o modal fecha e a lista se atualiza |
 | 2026-12-23 | Cadastros (celular) | Alternância Clientes/Produtos no topo da área | Aparece só nas listas (`/clientes` e `/produtos`), não na ficha nem nos formulários. O agrupamento fica em `src/app/navigation.ts` (`sections` da aba) |
+| 2026-12-23 | Vendas | Filtro por cliente com busca em todos os clientes | Busca a partir de 3 letras, inclui clientes inativos e mostra o CPF mascarado; o cliente escolhido fica na URL (`?cliente=`) |
+| 2026-12-23 | Vendas | Período com atalhos Tudo, Hoje, 7 dias e mês atual | De e Até (`?de=`/`?ate=`), como em Clientes |
+| 2026-12-23 | Vendas | Coluna "Pago" com barra e percentual | Valor pago em reais (`netPaid`): o frontend não calcula percentual de dinheiro (Princípio I) |
+| 2026-12-23 | Vendas | Data relativa ("Hoje", "Ontem") | Data e hora (dd/mm/aaaa e hh:mm) |
+| 2026-12-23 | Vendas | Botão "Nova venda" no cabeçalho | Não exibe; "Nova venda" continua na barra lateral e no Registrar |
+| 2026-12-23 | Vendas | Linha e card abrem o detalhe da venda | Não abrem; o detalhe fica para a feature própria |
+| 2026-12-23 | Vendas | Lista todas as vendas de uma vez | 20 por página, com "Anterior" e "Próxima" (`?pagina=N`); situação (`?situacao=`) e "Só com valor pendente" (`?pendente=sim`) na URL |
